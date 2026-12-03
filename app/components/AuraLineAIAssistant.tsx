@@ -49,8 +49,11 @@ interface SpeechRecognitionInstance {
 
 type SpeechRecognitionCtor = new () => SpeechRecognitionInstance;
 
+let uidCounter = 0;
+
 function createUid(prefix: string): string {
-  return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+  uidCounter += 1;
+  return `${prefix}-${uidCounter}`;
 }
 
 const LANG_OPTIONS: { code: LangCode; label: string; speechLang: string }[] = [
